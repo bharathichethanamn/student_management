@@ -6,10 +6,7 @@ from flask import Flask, request, session, g, redirect, url_for, abort, render_t
 from werkzeug.utils import secure_filename
 import sqlite3
 import os
-import sys
 import xlrd
-reload(sys)
-sys.setdefaultencoding('utf-8')
 app = Flask(__name__)
 UPLOAD_FOLDER = os.path.join(os.path.dirname(__file__), 'static', 'score')
 ALLOWED_EXTENSIONS = set(['xls','XLS'],)
@@ -648,7 +645,7 @@ def student_cho_del(cno):
     if cursor.execute("select period from period ").fetchone()[0] != "选课":
         return fail_msg("现在不是选课时期，不能删除课程")
     cursor.execute("delete from sc where sno=? and cno=?",(session['username'],cno))  
-    print session['username']
+    print (session['username'])
     cursor.commit()
     return success_msg("删除成功","/student_cho_sub")
 @app.route('/student_cho_sel',methods=['POST','GET'])
@@ -719,8 +716,8 @@ def student_cou_cloud():
         link = "<a href='/student_cho_sel_cno/"+cou[0]+"' style='22' color='0xff0000' hicolor='0x00cc00'>"+cou[0]+"</a>"
         tags = tags + link
     tags = tags + "</tags>"
-    print "zheli"
-    print tags
+    print ("zheli")
+    print (tags)
     return render_template('tags_cloud.html',title='热门课程',tags=tags)
 
 #学生标签云
@@ -1005,8 +1002,8 @@ def teacher_cho_del():
     if request.method == 'POST' :
         cnos = request.form.getlist('to_delete')
         for cno in cnos :
-            print "here"
-            print cno
+            print ("here")
+            print (cno)
             cursor.execute("delete from tc where cno =?",(cno,))
         cursor.commit()
         return success_msg(content="删除成功", return_url="/teacher_cho_del") 
